@@ -317,7 +317,7 @@ h3.grade small { color: var(--muted); font-size: 12px; font-weight: 600; }
 /* ---------- mobile ---------- */
 @media (max-width: 720px) {
   body { font-size: 15px; }
-  :root { --header-h: 118px; }
+  :root { --header-h: 146px; }
   .site-header .wrap { flex-wrap: wrap; gap: 0; padding: 10px 16px 0; }
   .brand { gap: 10px; }
   .brand img { width: 46px; }
@@ -325,14 +325,15 @@ h3.grade small { color: var(--muted); font-size: 12px; font-weight: 600; }
   .brand small { font-size: 10px; letter-spacing: 0.04em; }
   .gnav {
     width: 100%;
-    gap: 13px;
-    overflow-x: auto;
-    scrollbar-width: none;
-    padding: 10px 0 8px;
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
+    gap: 2px 12px;
+    padding: 8px 0 6px;
   }
   .gnav::-webkit-scrollbar { display: none; }
   .gnav { order: 3; }
-  .gnav a { font-size: 13px; }
+  .gnav a { font-size: 14px; }
   .brand { flex: 1 1 0; }
   .brand span { min-width: 0; }
   .brand small { overflow: hidden; text-overflow: ellipsis; }
