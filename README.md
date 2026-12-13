@@ -39,3 +39,9 @@ python3 -m http.server 8000
 ```
 
 ブラウザで http://localhost:8000/ を開きます．
+
+## 検索エンジン対策
+
+- `sitemap.xml` と `robots.txt` で Google にページ一覧を伝えています．ページを追加したら `sitemap.xml` にも追記してください．
+- 各ページの `<title>` と `<meta name="description">` に「千葉工業大学」「小田研究室」「低温プラズマ科学研究室」を含めています．
+- Google Search Console（https://search.google.com/search-console ）にサイトを登録すると，検索への登録状況を確認できます．

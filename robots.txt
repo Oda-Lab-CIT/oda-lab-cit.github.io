@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://oda-lab-cit.github.io/sitemap.xml
