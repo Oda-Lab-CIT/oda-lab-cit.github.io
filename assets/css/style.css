@@ -525,3 +525,21 @@ html[lang="en"] body { hyphens: manual; overflow-wrap: break-word; }
   html[lang="en"] .hero-home h1 { font-size: calc((100vw - 2 * var(--gutter) - 72px) / 21); }
   html[lang="en"] .hero-home .eyebrow { font-size: calc((100vw - 2 * var(--gutter) - 72px) / 30); letter-spacing: 0.04em; white-space: nowrap; }
 }
+
+/* ---------- research figures & photos (lab's own, from Teams) ---------- */
+.card-fig { margin: -26px -26px 22px; border-bottom: 1px solid var(--line); border-radius: var(--radius) var(--radius) 0 0; overflow: hidden; }
+.card-fig img { display: block; width: 100%; height: 15rem; }
+.card-fig.photo img { object-fit: cover; }
+.card-fig.fig img { object-fit: contain; background: #fff; padding: 14px; box-sizing: border-box; }
+.card-fig figcaption, .g-item figcaption { padding: 10px 16px; font-size: 0.7778rem; color: var(--muted); background: rgba(255, 255, 255, 0.02); }
+.gallery { display: grid; gap: 18px; margin-top: 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.g-item { margin: 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--surface); }
+.g-item img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+.tile-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
+.tile-art.photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 8, 18, 0.55), transparent 35%); }
+.tile-art.fig { background: radial-gradient(circle at 50% 45%, rgba(139, 92, 246, 0.28), transparent 65%), #0b0a13; }
+.tile-art.fig img { object-fit: contain; padding: 16% 10% 10%; box-sizing: border-box; filter: invert(1) hue-rotate(180deg) brightness(0.92); mix-blend-mode: screen; }
+.tile-art span { z-index: 1; }
+.tile:hover .tile-art img { transform: scale(1.04); }
+@media (max-width: 720px) { .card-fig { margin: -20px -20px 18px; } .card-fig img { height: 12rem; } }
+@media (prefers-reduced-motion: reduce) { .tile-art img { transition: none; } .tile:hover .tile-art img { transform: none; } }
