@@ -57,7 +57,7 @@ img { max-width: 100%; height: auto; }
 /* brand: large emblem + small university line + large "Oda Lab" */
 .brand { display: flex; align-items: center; gap: 14px; color: var(--text); margin-right: auto; min-width: 0; flex: none; }
 .brand:hover { text-decoration: none; }
-.brand img { width: 4.3333rem; height: auto; flex: none; }
+.brand img { width: 5.2rem; height: auto; flex: none; }
 .brand span {
   display: flex;
   flex-direction: column;
@@ -306,7 +306,7 @@ h3 { font-size: 1.2222rem; margin: 0 0 10px; line-height: 1.5; }
 .site-footer a:hover { color: var(--text); text-decoration: none; }
 .footer-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr); gap: 40px; padding-top: 72px; padding-bottom: 56px; }
 .f-brand { display: flex; gap: 24px; align-items: flex-start; }
-.f-brand img { width: 6rem; flex: none; }
+.f-brand img { width: 6rem; height: auto; flex: none; }
 .f-brand strong { display: block; color: var(--text); font-size: 2.2rem; line-height: 1.2; letter-spacing: 0.04em; margin-bottom: 10px; }
 .f-brand span { display: block; font-size: 1rem; line-height: 1.8; }
 .f-nav, .f-links { display: flex; flex-direction: column; gap: 10px; font-size: 1.1rem; }
@@ -316,7 +316,7 @@ h3 { font-size: 1.2222rem; margin: 0 0 10px; line-height: 1.5; }
 
 /* ---------- menu button + sidebar (small screens) ---------- */
 .menu-btn { display: none; }
-@media (max-width: 1280px) {
+@media (max-width: 1360px) {
   :root { --header-h: 92px; }
   .menu-btn {
     display: block; position: relative; flex: none;
@@ -364,7 +364,7 @@ h3 { font-size: 1.2222rem; margin: 0 0 10px; line-height: 1.5; }
   :root { --header-h: 72px; }
   .site-header .wrap { gap: 0; padding: 0 12px 0 16px; }
   .brand { gap: 10px; flex: 1 1 0; }
-  .brand img { width: 46px; }
+  .brand img { width: 54px; }
   .brand span { font-size: 24px; min-width: 0; }
   .brand small { font-size: 10px; letter-spacing: 0.04em; overflow: hidden; text-overflow: ellipsis; }
   .langs { padding-left: 12px; gap: 12px; }
