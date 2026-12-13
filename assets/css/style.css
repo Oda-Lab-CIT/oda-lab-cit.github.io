@@ -545,7 +545,7 @@ html[lang="en"] body { hyphens: manual; overflow-wrap: break-word; }
 @media (prefers-reduced-motion: reduce) { .tile-art img { transition: none; } .tile:hover .tile-art img { transform: none; } }
 
 /* ---------- HOME mission band: keyword photos drift past a sticky statement ---------- */
-.mission { position: relative; min-height: 180vh; padding: 0; overflow: clip; }
+.mission { position: relative; min-height: 200vh; padding: 0; overflow: clip; }
 .mission-head { position: sticky; top: calc(50vh - 9rem); z-index: 2; text-align: center; padding-top: 10vh; padding-bottom: 10vh; }
 .mission-head .kicker { justify-content: center; margin-bottom: 18px; }
 .mission-head .big { white-space: nowrap; }
@@ -556,13 +556,14 @@ html[lang="en"] body { hyphens: manual; overflow-wrap: break-word; }
 .mp img, .mp-art { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--line); }
 .mp.fig img { background: #f4f1ff; object-fit: contain; padding: 10%; box-sizing: border-box; filter: invert(1) hue-rotate(180deg) brightness(0.92); }
 .mp figcaption { margin-top: 10px; font-size: 0.7778rem; font-weight: 700; letter-spacing: 0.08em; color: var(--muted); }
-.mp1 { left: 3%;  top: 3%;  width: 19vw; --ar: 4 / 5; }
+.mp1 { left: 5%;  top: 3%;  width: 18vw; --ar: 4 / 5; }
 .mp2 { right: 4%; top: 7%;  width: 16vw; --ar: 3 / 4; }
 .mp3 { left: 9%; top: 36%; width: 15vw; --ar: 1 / 1; }
 .mp4 { right: 7%; top: 38%; width: 20vw; --ar: 4 / 3; }
-.mp5 { left: 3%;  top: 62%; width: 20vw; --ar: 4 / 3; }
+.mp5 { left: 5%;  top: 60%; width: 19vw; --ar: 4 / 3; }
 .mp6 { right: 4%; top: 66%; width: 16vw; --ar: 4 / 5; }
-.mp7 { left: 15%; top: 86%; width: 14vw; --ar: 4 / 3; }
+.mp7 { left: 15%; top: 84%; width: 14vw; --ar: 4 / 3; }
+.mp8 { right: 15%; top: 87%; width: 15vw; --ar: 4 / 3; }
 .mp img, .mp-art { height: auto; aspect-ratio: var(--ar, 4 / 3); }
 /* placeholders until stock photos are added */
 .mp-art { background: #0b0a13; }
@@ -671,8 +672,7 @@ html[lang="ja"] .hero-collage h1 { font-size: min(clamp(1.4rem, 2.6vw, 2.4rem), 
 html[lang="en"] .hero-collage h1 { font-size: min(clamp(1.4rem, 2.6vw, 2.4rem), calc((100vw - 2 * var(--gutter) - 24px) / 21.5)); }
 @media (max-width: 360px) { .hw-sub { letter-spacing: 0.2em; gap: 0.6em; } }
 /* crop focus for the collage photos */
-.hc1 img { object-position: 58% 40%; }
-.hc2 img { object-position: 74% 45%; }
-.hc5 img { object-position: 50% 55%; }
+.hc2 img { object-position: 50% 45%; }
 .hc { background: #0d0b1c; }
-.hc img { filter: saturate(1.05) brightness(0.92); }
+.hc img { filter: none; }
+.hc { box-shadow: 0 0 0 1px rgba(196, 181, 253, 0.14), 0 20px 50px rgba(0, 0, 0, 0.45); }
