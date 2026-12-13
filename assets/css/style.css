@@ -178,6 +178,43 @@ img { max-width: 100%; height: auto; }
 .page-head h1 { margin: 0; font-size: clamp(26px, 5vw, 36px); font-weight: 700; line-height: 1.3; }
 .page-head p { margin: 6px 0 0; color: var(--muted); }
 
+/* full-screen hero with plasma canvas (home) */
+.hero-full {
+  min-height: calc(100vh - 61px);
+  min-height: calc(100svh - 61px);
+  display: flex;
+  align-items: flex-end;
+  background: #08070e;
+}
+.hero-full canvas.plasma { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hero-full .hero-content { position: relative; width: 100%; padding-top: 120px; padding-bottom: 88px; }
+.hero-full .hero-text { max-width: 680px; text-shadow: 0 2px 24px rgba(5, 5, 7, 0.85); }
+.hero-full h1 { font-size: clamp(36px, 6.4vw, 76px); }
+.scroll-cue {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  writing-mode: vertical-rl;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  color: var(--muted);
+  padding-bottom: 56px;
+}
+.scroll-cue::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 1px;
+  height: 48px;
+  background: linear-gradient(var(--accent), transparent);
+  animation: cue 2s ease-in-out infinite;
+}
+.scroll-cue:hover { text-decoration: none; color: var(--text); }
+@keyframes cue { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+@media (prefers-reduced-motion: reduce) { .scroll-cue::after { animation: none; } }
+
 /* ---------- sections ---------- */
 main section { padding: 48px 0; }
 main section + section { border-top: 1px solid var(--line); }
@@ -321,6 +358,9 @@ h3.grade small { color: var(--muted); font-size: 12px; font-weight: 600; }
   .brand small.unit { font-size: 11px; }
   .hero .wrap { padding-top: 48px; padding-bottom: 48px; }
   .hero h1 { font-size: 30px; }
+  .hero-full h1 { font-size: 34px; }
+  .hero-full .hero-content { padding-bottom: 72px; }
+  .scroll-cue { right: 12px; bottom: 16px; }
   .hero p.catch { font-size: 17px; }
   .hero-grid { grid-template-columns: 1fr; gap: 0; }
   .hero-mark { order: -1; width: 120px; margin-bottom: 20px; }
