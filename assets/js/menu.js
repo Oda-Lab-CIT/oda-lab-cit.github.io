@@ -21,5 +21,5 @@
     if (e.key === "Escape" && document.body.classList.contains("menu-open")) { setOpen(false); btn.focus(); }
   });
   // close if the window grows back to the desktop layout
-  window.matchMedia("(min-width: 1081px)").addEventListener("change", function (m) { if (m.matches) setOpen(false); });
+  window.matchMedia("(min-width: 1201px)").addEventListener("change", function (m) { if (m.matches) setOpen(false); });
 })();
