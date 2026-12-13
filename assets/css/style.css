@@ -396,3 +396,106 @@ h3 { font-size: 22px; margin: 0 0 10px; line-height: 1.5; }
 .map { position: relative; aspect-ratio: 16 / 10; margin-bottom: 20px; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--surface); }
 .map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 @media (max-width: 720px) { .map { aspect-ratio: 4 / 5; } }
+
+/* ---------- home (v25): wordmark hero, rows of label + big statement + pill ---------- */
+.hero-home { align-items: flex-end; }
+.wordmark {
+  position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-62%);
+  margin: 0; text-align: center; pointer-events: none; user-select: none;
+  font-size: clamp(84px, 17vw, 260px); font-weight: 800; line-height: 1; letter-spacing: 0.06em;
+  color: transparent; -webkit-text-stroke: 1.5px rgba(214, 200, 255, 0.55);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(167, 139, 250, 0.02)); -webkit-background-clip: text; background-clip: text;
+}
+.hero-home .hero-content { padding-bottom: 72px; }
+.hero-home h1 { font-size: clamp(32px, 4.6vw, 56px); margin: 0; }
+
+.hrow { padding: 96px 0 !important; border-top: 0 !important; }
+.hrow .kicker { margin-bottom: 18px; }
+.hrow-main { display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+.big {
+  margin: 0; font-size: clamp(30px, 4.4vw, 58px); font-weight: 700; line-height: 1.35; letter-spacing: 0.02em;
+  color: rgba(184, 175, 199, 0.5);
+}
+.big b { color: var(--text); font-weight: 700; }
+.hrow-text { max-width: 46em; margin: 32px 0 0; color: var(--muted); }
+
+.pill {
+  flex: none; display: inline-flex; align-items: center; gap: 14px;
+  padding: 14px 30px; border: 1px solid var(--accent); border-radius: 999px;
+  color: var(--text); font-size: 16px; font-weight: 700; letter-spacing: 0.06em; white-space: nowrap;
+  transition: background 0.25s, color 0.25s;
+}
+.pill span { transition: transform 0.25s; }
+.pill:hover { text-decoration: none; background: var(--accent); color: #0a0912; }
+.pill:hover span { transform: translateX(4px); }
+
+/* slow outlined marquee band */
+.marquee { display: flex; overflow: hidden; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 18px 0; }
+.marquee div {
+  flex: none; padding-right: 0.5em; white-space: nowrap; animation: marq 60s linear infinite;
+  font-size: clamp(56px, 9vw, 128px); font-weight: 800; line-height: 1.1; letter-spacing: 0.04em;
+  color: transparent; -webkit-text-stroke: 1px rgba(167, 139, 250, 0.45);
+}
+@keyframes marq { to { transform: translateX(-100%); } }
+@media (prefers-reduced-motion: reduce) { .marquee div { animation: none; } .pill, .pill span { transition: none; } }
+
+/* research tiles: abstract CSS visuals, keyword below */
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 48px; }
+.tile { color: var(--text); }
+.tile:hover { text-decoration: none; }
+.tile-art {
+  position: relative; aspect-ratio: 4 / 5; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line);
+  transition: transform 0.35s, border-color 0.35s;
+}
+.tile:hover .tile-art { transform: translateY(-4px); border-color: var(--accent); }
+.tile-art span { position: absolute; left: 16px; top: 12px; font-size: 15px; font-weight: 700; letter-spacing: 0.1em; color: rgba(255, 255, 255, 0.8); }
+.t1 { background:
+  radial-gradient(ellipse 80% 45% at 50% 30%, rgba(167, 139, 250, 0.55), transparent 70%),
+  repeating-linear-gradient(180deg, transparent 0 13px, rgba(167, 139, 250, 0.22) 13px 15px) bottom / 100% 34% no-repeat,
+  #0e0b17; }
+.t2 { background:
+  radial-gradient(circle at 70% 35%, rgba(139, 92, 246, 0.6), transparent 55%),
+  repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.08) 0 1px, transparent 1px 22px),
+  repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.08) 0 1px, transparent 1px 22px),
+  #0b0a13; }
+.t3 { background:
+  radial-gradient(circle at 30% 62%, rgba(232, 121, 249, 0.5) 0 14%, transparent 15%),
+  radial-gradient(circle at 64% 44%, rgba(167, 139, 250, 0.45) 0 18%, transparent 19%),
+  radial-gradient(circle at 58% 78%, rgba(129, 140, 248, 0.4) 0 9%, transparent 10%),
+  radial-gradient(ellipse at 50% 0%, rgba(232, 121, 249, 0.35), transparent 60%),
+  #100b17; }
+.t4 { background:
+  repeating-radial-gradient(circle at 45% 55%, rgba(167, 139, 250, 0.3) 0 1px, transparent 1px 18px),
+  radial-gradient(circle at 45% 55%, rgba(139, 92, 246, 0.55), transparent 60%),
+  #0b0a13; }
+.tile-name { margin: 16px 0 2px; font-size: 22px; font-weight: 700; }
+.tile-sub { margin: 0; color: var(--muted); font-size: 15px; }
+@media (prefers-reduced-motion: reduce) { .tile-art { transition: none; } .tile:hover .tile-art { transform: none; } }
+
+/* news: big month numeral */
+.hnews { list-style: none; margin: 40px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.hnews li { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 24px; align-items: baseline; padding: 26px 0; border-bottom: 1px solid var(--line); }
+.hnews time { display: flex; align-items: baseline; gap: 10px; }
+.hnews .nm { font-size: 44px; font-weight: 700; line-height: 1; color: var(--text); font-variant-numeric: tabular-nums; }
+.hnews .ny { font-size: 14px; font-weight: 700; color: var(--accent); letter-spacing: 0.08em; }
+.hnews p { margin: 0; }
+
+/* access / members split */
+.hrow-split { background: var(--surface); border-top: 1px solid var(--line) !important; }
+.hrow-split .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.split-text { margin: 0 0 24px; font-size: 19px; }
+
+@media (max-width: 900px) {
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .hrow { padding: 64px 0 !important; }
+  .hrow-main { flex-direction: column; align-items: flex-start; gap: 24px; }
+  .tiles { gap: 12px; margin-top: 32px; }
+  .tile-name { font-size: 18px; margin-top: 10px; }
+  .tile-sub { font-size: 13px; }
+  .hnews li { grid-template-columns: 1fr; gap: 6px; padding: 20px 0; }
+  .hnews .nm { font-size: 34px; }
+  .hrow-split .wrap { grid-template-columns: 1fr; gap: 56px; }
+  .hero-home .hero-content { padding-bottom: 64px; }
+}
