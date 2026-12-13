@@ -285,19 +285,16 @@ h3 { font-size: 1.2222rem; margin: 0 0 10px; line-height: 1.5; }
 .profile .more { display: inline-block; margin-top: 16px; font-weight: 700; font-size: 0.8889rem; }
 
 /* ---------- publications by year ---------- */
-.pub-year { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); margin: 10px 0; }
-.pub-year summary {
-  display: flex; align-items: baseline; gap: 12px;
-  padding: 12px 18px; cursor: pointer; font-weight: 700; font-size: 1.1111rem; list-style: none;
+.pub-year { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); margin: 0 0 22px; padding-bottom: 6px; }
+.pub-y {
+  display: flex; align-items: baseline; gap: 12px; margin: 0;
+  padding: 14px 22px; font-weight: 800; font-size: 1.4444rem; border-bottom: 1px solid var(--line);
 }
-.pub-year summary::-webkit-details-marker { display: none; }
-.pub-year summary::before { content: "▸"; color: var(--accent); transition: transform 0.15s; }
-.pub-year[open] summary::before { transform: rotate(90deg); }
-.pub-year summary small { color: var(--muted); font-weight: 600; font-size: 0.8333rem; }
-.pub-year[open] summary { border-bottom: 1px solid var(--line); }
-.pub-year h4 { margin: 18px 20px 8px; font-size: 0.8889rem; color: var(--accent); }
-.pub-year .pubs { margin: 0 20px 14px; font-size: 0.8889rem; line-height: 1.75; }
-.pub-year .pubs li { margin-bottom: 10px; color: var(--muted); }
+.pub-y::before { content: ""; width: 4px; height: 0.9em; align-self: center; border-radius: 2px; background: var(--accent); }
+.pub-y small { color: var(--muted); font-weight: 600; font-size: 0.8889rem; }
+.pub-year h4 { margin: 20px 22px 10px; font-size: 1.0556rem; color: var(--accent); }
+.pub-year .pubs { margin: 0 22px 16px; font-size: 1rem; line-height: 1.8; }
+.pub-year .pubs li { margin-bottom: 12px; color: var(--muted); }
 .pub-year .pubs strong { color: var(--text); }
 
 /* ---------- footer ---------- */
@@ -391,7 +388,7 @@ h3 { font-size: 1.2222rem; margin: 0 0 10px; line-height: 1.5; }
   .profile-photo { max-width: 220px; }
   .profile dl { grid-template-columns: 1fr; gap: 2px; }
   .profile dd { margin-bottom: 10px; }
-  .pub-year summary { padding: 10px 14px; }
+  .pub-y { padding: 12px 14px; font-size: 1.2222rem; }
   .pub-year h4 { margin: 14px 14px 6px; }
   .pub-year .pubs { margin: 0 14px 10px; padding-left: 1.2em; }
 }
