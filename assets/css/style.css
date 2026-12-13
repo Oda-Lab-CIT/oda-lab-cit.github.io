@@ -10,7 +10,8 @@
   --accent-strong: #8b5cf6; /* Oda Lab brand primary */
   --accent-soft: rgba(167, 139, 250, 0.14);
   --radius: 8px;
-  --max: 1200px;
+  --max: 1680px;
+  --gutter: clamp(20px, 6vw, 120px); /* side margin grows with the screen */
   --header-h: 100px;
 }
 
@@ -24,14 +25,14 @@ body {
   background: var(--bg);
   color: var(--text);
   line-height: 1.85;
-  font-size: 18px;
+  font-size: clamp(17px, 0.45vw + 12px, 20px);
 }
 
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 img { max-width: 100%; height: auto; }
 
-.wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
 
 /* ---------- header ---------- */
 .site-header {
@@ -47,7 +48,7 @@ img { max-width: 100%; height: auto; }
   align-items: center;
   gap: 24px;
   min-height: var(--header-h);
-  padding: 0 28px;
+  padding: 0 var(--gutter);
 }
 
 /* brand: large emblem + small university line + large "Oda Lab" */
@@ -413,7 +414,7 @@ h3 { font-size: 22px; margin: 0 0 10px; line-height: 1.5; }
 .hrow .kicker { margin-bottom: 18px; }
 .hrow-main { display: flex; align-items: center; justify-content: space-between; gap: 32px; }
 .big {
-  margin: 0; font-size: clamp(30px, 4.4vw, 58px); font-weight: 700; line-height: 1.35; letter-spacing: 0.02em;
+  margin: 0; font-size: clamp(30px, 4.2vw, 76px); font-weight: 700; line-height: 1.35; letter-spacing: 0.02em;
   color: rgba(184, 175, 199, 0.5);
 }
 .big b { color: var(--text); font-weight: 700; }
