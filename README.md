@@ -20,7 +20,7 @@
 - **ニュースを追加**：`index.html` と `publications.html` の `<ul class="news">` の先頭に `<li><time>2027.04</time><span>本文</span></li>` を追加（英語版も）．
 - **業績を追加**：`publications.html` の該当年度の `<ol class="pubs">` に `<li>` を追加．新しい年度は `<h3 class="year">` ごと追加．
 - **メニュー（左上の三本線）の項目を変更**：全ページの `<nav class="sidebar">` 内の `<a>` を同じように編集．
-- **CSS/JS を変えたら**：全ページの `style.css?v=3` / `menu.js?v=3` の数字を1つ上げる（ブラウザのキャッシュ対策）．
+- **CSS/JS を変えたら**：全ページの `style.css?v=4` / `menu.js?v=4` の数字を1つ上げる（ブラウザのキャッシュ対策）．
 - **メンバーを更新**：`members.html` の `<div class="member">` を追加・削除．卒業生へ移す場合は掲載可否を本人に確認．
 
 ## 要確認のプレースホルダ
