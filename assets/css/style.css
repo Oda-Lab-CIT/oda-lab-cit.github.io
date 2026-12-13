@@ -170,7 +170,7 @@ h3 { font-size: 1.2222rem; margin: 0 0 10px; line-height: 1.5; }
 .about-intro .wrap { padding-top: 16px; padding-bottom: 8px; }
 .statement {
   margin: 0 0 32px; font-size: clamp(1.6667rem, 4.2vw, 2.8889rem); font-weight: 700; line-height: 1.3; letter-spacing: 0.02em;
-  background: linear-gradient(100deg, #fff 30%, var(--accent) 90%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  color: var(--text); /* plain white, same as the home statements */
 }
 .about-text { max-width: 52em; }
 .about-text p { margin: 0 0 1.2em; }
@@ -503,3 +503,8 @@ h3 { font-size: 1.2222rem; margin: 0 0 10px; line-height: 1.5; }
   .hrow-split .wrap { grid-template-columns: 1fr; gap: 56px; }
   .hero-home .hero-content { padding-bottom: 64px; }
 }
+
+/* Japanese: break lines only at phrase boundaries (<wbr> inserted by the generator); never inside a word */
+html[lang="ja"] body { word-break: keep-all; overflow-wrap: anywhere; line-break: strict; }
+/* English: break only between words, no hyphenation */
+html[lang="en"] body { hyphens: manual; overflow-wrap: break-word; }
