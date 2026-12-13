@@ -44,9 +44,10 @@
     el.innerHTML = parts.map(function (p, i) { return '<span class="rv-w" style="--i:' + i + '">' + p + "</span>"; }).join(ja ? "<wbr>" : " ");
     el.setAttribute("data-rv", "split");
   });
-  [].forEach.call(document.querySelectorAll("main .kicker, main .hrow-text, main .pill, main .split-text, main .hnews li, main .marquee, main .feat"), function (el) {
+  [].forEach.call(document.querySelectorAll("main .kicker, main .hrow-text, main .pill, main .split-text, main .hnews li, main .marquee, main .feat, main .path"), function (el) {
     el.setAttribute("data-rv", "up");
   });
+  [].forEach.call(document.querySelectorAll("main .employers"), function (el) { el.setAttribute("data-rv", "list"); });
   [].forEach.call(document.querySelectorAll("main .tile"), function (el, i) {
     el.setAttribute("data-rv", "scale"); el.style.setProperty("--i", i % 4);
   });
