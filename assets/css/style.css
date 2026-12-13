@@ -57,7 +57,7 @@ img { max-width: 100%; height: auto; }
 /* brand: large emblem + small university line + large "Oda Lab" */
 .brand { display: flex; align-items: center; gap: 14px; color: var(--text); margin-right: auto; min-width: 0; flex: none; }
 .brand:hover { text-decoration: none; }
-.brand img { width: 5.2rem; height: auto; flex: none; }
+.brand img { width: 4.6rem; height: auto; flex: none; }
 .brand span {
   display: flex;
   flex-direction: column;
@@ -364,7 +364,7 @@ h3 { font-size: 1.2222rem; margin: 0 0 10px; line-height: 1.5; }
   :root { --header-h: 72px; }
   .site-header .wrap { gap: 0; padding: 0 12px 0 16px; }
   .brand { gap: 10px; flex: 1 1 0; }
-  .brand img { width: 54px; }
+  .brand img { width: 50px; }
   .brand span { font-size: 24px; min-width: 0; }
   .brand small { font-size: 10px; letter-spacing: 0.04em; overflow: hidden; text-overflow: ellipsis; }
   .langs { padding-left: 12px; gap: 12px; }
@@ -414,6 +414,8 @@ h3 { font-size: 1.2222rem; margin: 0 0 10px; line-height: 1.5; }
 .hero-home h1 { font-size: clamp(1.7778rem, 4.6vw, 3.1111rem); margin: 0; }
 /* Japanese lab name stays on one line: shrink to fit the width instead of wrapping */
 html[lang="ja"] .hero-home .hero-text { max-width: none; }
+html[lang="en"] .hero-home .hero-text { max-width: none; }
+html[lang="en"] .hero-home h1 { white-space: nowrap; font-size: min(clamp(1.7778rem, 4.6vw, 3.1111rem), calc((100vw - 2 * var(--gutter) - 48px) / 21)); }
 html[lang="ja"] .hero-home h1 { white-space: nowrap; font-size: min(clamp(1.7778rem, 4.6vw, 3.1111rem), calc((100vw - 2 * var(--gutter) - 48px) / 11.5)); }
 
 .hrow { padding: 96px 0 !important; border-top: 0 !important; }
@@ -517,3 +519,8 @@ html[lang="en"] body { hyphens: manual; overflow-wrap: break-word; }
   .f-brand strong { font-size: 30px; }
 }
 .nw, .f-brand span.nw { display: inline-block; }
+
+/* phones: English lab name in two balanced lines rather than tiny text */
+@media (max-width: 720px) {
+  html[lang="en"] .hero-home h1 { white-space: normal; font-size: min(30px, calc((100vw - 2 * var(--gutter) - 60px) / 11.6)); }
+}
