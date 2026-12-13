@@ -9,14 +9,25 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <meta name="theme-color" content="#050507">
 <link rel="alternate" hreflang="en" href="en/publications.html">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/style.css?v=3">
+<script src="assets/js/menu.js?v=3" defer></script>
 </head>
 <body>
 <header class="site-header">
   <div class="wrap">
+    <div class="menu">
+      <button class="menu-btn" type="button" aria-label="メニュー" aria-expanded="false" aria-controls="sidebar"><span></span><span></span><span></span></button>
+      <nav class="sidebar" id="sidebar" aria-label="メニュー">
+        <p class="sidebar-title">Oda Lab</p>
+        <a href="index.html">ホーム</a><a href="research.html">研究紹介</a><a href="members.html">メンバー</a><a href="publications.html" aria-current="page">業績・ニュース</a>
+        <hr>
+        <a href="https://oda-lab-cit.github.io/Weekly/">週報</a>
+        <a href="https://github.com/Oda-Lab-CIT">GitHub</a>
+        <a class="sidebar-lang" href="en/publications.html" hreflang="en">English</a>
+      </nav>
+    </div>
     <a class="brand" href="index.html"><img src="assets/img/logo.svg" alt="" width="42" height="32"><span>Oda Lab<small>千葉工業大学 小田研究室</small></span></a>
     <a class="lang" href="en/publications.html" hreflang="en">English</a>
-    <nav class="nav"><a href="index.html">ホーム</a><a href="research.html">研究紹介</a><a href="members.html">メンバー</a><a href="publications.html" aria-current="page">業績・ニュース</a></nav>
   </div>
 </header>
 <main>

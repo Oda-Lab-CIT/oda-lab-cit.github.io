@@ -37,17 +37,16 @@ img { max-width: 100%; height: auto; }
   position: sticky;
   top: 0;
   z-index: 10;
-  background: rgba(5, 5, 7, 0.88);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: rgba(5, 5, 7, 0.96);
   border-bottom: 1px solid var(--line);
 }
 .site-header .wrap {
+  max-width: none;
   display: flex;
-  align-items: center;
-  gap: 16px;
-  min-height: 60px;
-  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 14px;
+  height: 60px;
+  padding: 0 16px;
 }
 .brand {
   display: flex;
@@ -55,7 +54,7 @@ img { max-width: 100%; height: auto; }
   gap: 10px;
   color: var(--text);
   margin-right: auto;
-  padding: 8px 0;
+  min-width: 0;
 }
 .brand img { width: 42px; height: auto; flex: none; }
 .brand span {
@@ -65,23 +64,13 @@ img { max-width: 100%; height: auto; }
   font-weight: 900;
   font-size: 20px;
   letter-spacing: 0.01em;
-}
-.brand:hover { text-decoration: none; }
-.brand small { color: var(--muted); font-weight: 600; font-size: 11px; letter-spacing: 0.04em; }
-
-.nav { display: flex; gap: 4px; align-items: center; }
-.nav a {
-  color: var(--muted);
-  font-weight: 700;
-  font-size: 14px;
-  padding: 6px 10px;
-  border-radius: var(--radius);
   white-space: nowrap;
 }
-.nav a:hover { color: var(--text); background: var(--surface-2); text-decoration: none; }
-.nav a[aria-current="page"] { color: var(--text); background: var(--accent-soft); }
+.brand:hover { text-decoration: none; }
+.brand small { color: var(--muted); font-weight: 700; font-size: 12px; letter-spacing: 0.04em; }
+
 .lang {
-  order: 2;
+  align-self: center;
   font-weight: 700;
   font-size: 13px;
   padding: 4px 10px;
@@ -91,6 +80,71 @@ img { max-width: 100%; height: auto; }
   white-space: nowrap;
 }
 .lang:hover { text-decoration: none; background: var(--accent-soft); }
+
+/* ---------- hamburger + sidebar ---------- */
+/* .menu spans the full header height so the pointer can move from the button
+   straight down into the sidebar without leaving the hover area. */
+.menu { display: flex; align-items: center; }
+.menu-btn {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  padding: 0 9px;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: none;
+  cursor: pointer;
+}
+.menu-btn span {
+  display: block;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--text);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.menu-btn:hover, .menu.open .menu-btn { background: var(--surface-2); border-color: var(--line); }
+.menu.open .menu-btn span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu.open .menu-btn span:nth-child(2) { opacity: 0; }
+.menu.open .menu-btn span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.sidebar {
+  position: fixed;
+  top: 61px;
+  left: 0;
+  bottom: 0;
+  width: min(280px, 85vw);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 18px 12px;
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+  box-shadow: 12px 0 32px rgba(0, 0, 0, 0.5);
+  transform: translateX(-105%);
+  visibility: hidden;
+  transition: transform 0.22s ease, visibility 0.22s;
+}
+.menu.open .sidebar,
+.sidebar:focus-within { transform: none; visibility: visible; }
+@media (hover: hover) {
+  .menu:hover .sidebar { transform: none; visibility: visible; }
+}
+.sidebar-title { margin: 0 10px 8px; color: var(--muted); font-size: 12px; font-weight: 800; letter-spacing: 0.08em; }
+.sidebar a {
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 15px;
+  padding: 9px 12px;
+  border-radius: var(--radius);
+}
+.sidebar a:hover { color: var(--text); background: var(--surface-2); text-decoration: none; }
+.sidebar a[aria-current="page"] { color: var(--text); background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent); }
+.sidebar hr { width: 100%; border: 0; border-top: 1px solid var(--line); margin: 10px 0; }
+.sidebar .sidebar-lang { color: var(--accent); }
 
 /* ---------- hero ---------- */
 .hero {
@@ -203,16 +257,11 @@ h3 { font-size: 18px; margin: 0 0 8px; line-height: 1.5; }
 /* ---------- mobile ---------- */
 @media (max-width: 720px) {
   body { font-size: 15px; }
-  .site-header .wrap { gap: 0; padding-bottom: 4px; }
-  .nav {
-    order: 3;
-    width: 100%;
-    flex-wrap: wrap;
-    gap: 2px;
-    margin: 0 -10px;
-    padding-bottom: 6px;
-  }
-  .nav a { font-size: 13px; padding: 5px 10px; }
+  .site-header .wrap { gap: 8px; padding: 0 10px; }
+  .brand { gap: 8px; }
+  .brand img { width: 36px; }
+  .brand span { font-size: 18px; }
+  .brand small { font-size: 11px; }
   .hero .wrap { padding-top: 48px; padding-bottom: 48px; }
   main section { padding: 36px 0; }
   .news li { grid-template-columns: 1fr; gap: 2px; }
