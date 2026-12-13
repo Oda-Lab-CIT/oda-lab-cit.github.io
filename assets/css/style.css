@@ -182,7 +182,7 @@ h2::before {
 h3 { font-size: 18px; margin: 0 0 8px; line-height: 1.5; }
 .muted { color: var(--muted); }
 
-.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); }
 
 .card {
   background: var(--surface);
@@ -202,6 +202,8 @@ h3 { font-size: 18px; margin: 0 0 8px; line-height: 1.5; }
   margin-bottom: 10px;
 }
 .card .more { display: inline-block; margin-top: 12px; font-weight: 700; font-size: 14px; }
+.card .chips { margin-top: 14px; }
+.card .chips span { font-size: 12px; }
 
 /* ---------- lists ---------- */
 .news { list-style: none; margin: 0; padding: 0; }
@@ -302,6 +304,7 @@ h3 { font-size: 18px; margin: 0 0 8px; line-height: 1.5; }
   .brand span { font-size: 18px; }
   .brand small { font-size: 11px; }
   .hero .wrap { padding-top: 48px; padding-bottom: 48px; }
+  .hero h1 { font-size: 26px; }
   main section { padding: 36px 0; }
   .news li { grid-template-columns: 1fr; gap: 2px; }
   .profile { grid-template-columns: 1fr; padding: 18px; gap: 18px; }
