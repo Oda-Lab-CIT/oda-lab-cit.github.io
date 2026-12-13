@@ -362,3 +362,8 @@ h3.grade small { color: var(--muted); font-size: 12px; font-weight: 600; }
   .pub-year h4 { margin: 14px 14px 6px; }
   .pub-year .pubs { margin: 0 14px 10px; padding-left: 1.2em; }
 }
+
+/* embedded map (access page) */
+.map { position: relative; aspect-ratio: 16 / 10; margin-bottom: 20px; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--surface); }
+.map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+@media (max-width: 720px) { .map { aspect-ratio: 4 / 5; } }
