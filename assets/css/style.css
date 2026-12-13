@@ -301,17 +301,17 @@ h3 { font-size: 1.2222rem; margin: 0 0 10px; line-height: 1.5; }
 .pub-year .pubs strong { color: var(--text); }
 
 /* ---------- footer ---------- */
-.site-footer { border-top: 1px solid var(--line); background: #0a0912; color: var(--muted); font-size: 0.8333rem; }
+.site-footer { border-top: 1px solid var(--line); background: #0a0912; color: var(--muted); font-size: 1rem; }
 .site-footer a { color: var(--muted); }
 .site-footer a:hover { color: var(--text); text-decoration: none; }
-.footer-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr); gap: 32px; padding-top: 48px; padding-bottom: 32px; }
-.f-brand { display: flex; gap: 16px; align-items: flex-start; }
-.f-brand img { width: 56px; flex: none; }
-.f-brand strong { display: block; color: var(--text); font-size: 1.2222rem; letter-spacing: 0.04em; }
-.f-brand span { display: block; font-size: 0.7778rem; line-height: 1.7; }
-.f-nav, .f-links { display: flex; flex-direction: column; gap: 6px; }
+.footer-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr); gap: 40px; padding-top: 72px; padding-bottom: 56px; }
+.f-brand { display: flex; gap: 24px; align-items: flex-start; }
+.f-brand img { width: 6rem; flex: none; }
+.f-brand strong { display: block; color: var(--text); font-size: 2.2rem; line-height: 1.2; letter-spacing: 0.04em; margin-bottom: 10px; }
+.f-brand span { display: block; font-size: 1rem; line-height: 1.8; }
+.f-nav, .f-links { display: flex; flex-direction: column; gap: 10px; font-size: 1.1rem; }
 .f-nav a { color: var(--text); font-weight: 600; }
-.f-copy { padding-top: 16px; padding-bottom: 24px; border-top: 1px solid var(--line); font-size: 0.7222rem; }
+.f-copy { padding-top: 16px; padding-bottom: 24px; border-top: 1px solid var(--line); font-size: 0.9rem; }
 
 
 /* ---------- menu button + sidebar (small screens) ---------- */
@@ -511,3 +511,9 @@ html[lang="ja"] .hero-home h1 { white-space: nowrap; font-size: min(clamp(1.7778
 html[lang="ja"] body { word-break: keep-all; overflow-wrap: anywhere; line-break: strict; }
 /* English: break only between words, no hyphenation */
 html[lang="en"] body { hyphens: manual; overflow-wrap: break-word; }
+@media (max-width: 720px) {
+  .f-brand { flex-direction: column; gap: 14px; }
+  .f-brand img { width: 76px; }
+  .f-brand strong { font-size: 30px; }
+}
+.nw, .f-brand span.nw { display: inline-block; }
