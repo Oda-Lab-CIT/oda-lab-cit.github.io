@@ -44,7 +44,7 @@
     el.innerHTML = parts.map(function (p, i) { return '<span class="rv-w" style="--i:' + i + '">' + p + "</span>"; }).join(ja ? "<wbr>" : " ");
     el.setAttribute("data-rv", "split");
   });
-  [].forEach.call(document.querySelectorAll("main .kicker, main .hrow-text, main .pill, main .split-text, main .hnews li, main .marquee"), function (el) {
+  [].forEach.call(document.querySelectorAll("main .kicker, main .hrow-text, main .pill, main .split-text, main .hnews li, main .marquee, main .feat"), function (el) {
     el.setAttribute("data-rv", "up");
   });
   [].forEach.call(document.querySelectorAll("main .tile"), function (el, i) {
