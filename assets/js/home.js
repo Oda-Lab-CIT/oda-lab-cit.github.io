@@ -74,3 +74,16 @@
   window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(pick); } }, { passive: true });
   pick();
 })();
+
+// HOME first view: collage panels drift at different speeds while the page scrolls away
+(function () {
+  var cells = [].slice.call(document.querySelectorAll(".hc"));
+  if (!cells.length || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var sp = [0.12, 0.22, 0.3, 0.18, 0.26], ticking = false;
+  function upd() {
+    ticking = false;
+    var y = Math.min(window.scrollY, window.innerHeight * 1.2);
+    cells.forEach(function (c, i) { c.style.setProperty("--hy", (y * sp[i % sp.length]).toFixed(1) + "px"); });
+  }
+  window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, { passive: true });
+})();
