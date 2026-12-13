@@ -670,3 +670,9 @@ html[lang="en"] .hero-collage h1 { font-size: min(clamp(1.4rem, 2.6vw, 2.4rem), 
 html[lang="ja"] .hero-collage h1 { font-size: min(clamp(1.4rem, 2.6vw, 2.4rem), calc((100vw - 2 * var(--gutter) - 24px) / 11.5)); }
 html[lang="en"] .hero-collage h1 { font-size: min(clamp(1.4rem, 2.6vw, 2.4rem), calc((100vw - 2 * var(--gutter) - 24px) / 21.5)); }
 @media (max-width: 360px) { .hw-sub { letter-spacing: 0.2em; gap: 0.6em; } }
+/* crop focus for the collage photos */
+.hc1 img { object-position: 58% 40%; }
+.hc2 img { object-position: 74% 45%; }
+.hc5 img { object-position: 50% 55%; }
+.hc { background: #0d0b1c; }
+.hc img { filter: saturate(1.05) brightness(0.92); }
