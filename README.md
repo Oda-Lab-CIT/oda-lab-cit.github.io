@@ -42,6 +42,8 @@ python3 -m http.server 8000
 
 ## 検索エンジン対策
 
+**現在はテスト運用中のため，全ページに `<meta name="robots" content="noindex, nofollow">` を入れて検索に載らないようにしています．** 小田先生の了承後，この行を全ページから削除し，`robots.txt` の `Sitemap:` 行のコメントを外してください．
+
 - `sitemap.xml` と `robots.txt` で Google にページ一覧を伝えています．ページを追加したら `sitemap.xml` にも追記してください．
 - 各ページの `<title>` と `<meta name="description">` に「千葉工業大学」「小田研究室」「低温プラズマ科学研究室」を含めています．
 - Google Search Console（https://search.google.com/search-console ）にサイトを登録すると，検索への登録状況を確認できます．

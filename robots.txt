@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://oda-lab-cit.github.io/sitemap.xml
+# TEST OPERATION: pages carry <meta name="robots" content="noindex">.
+# After Prof. Oda approves publishing, remove that meta tag from every page
+# and restore the line below.
+# Sitemap: https://oda-lab-cit.github.io/sitemap.xml
