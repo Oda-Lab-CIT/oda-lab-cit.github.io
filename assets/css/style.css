@@ -520,7 +520,8 @@ html[lang="en"] body { hyphens: manual; overflow-wrap: break-word; }
 }
 .nw, .f-brand span.nw { display: inline-block; }
 
-/* phones: English lab name in two balanced lines rather than tiny text */
+/* phones: English lab name still on one line, leaving room for the SCROLL cue */
 @media (max-width: 720px) {
-  html[lang="en"] .hero-home h1 { white-space: normal; font-size: min(30px, calc((100vw - 2 * var(--gutter) - 60px) / 11.6)); }
+  html[lang="en"] .hero-home h1 { font-size: calc((100vw - 2 * var(--gutter) - 72px) / 21); }
+  html[lang="en"] .hero-home .eyebrow { font-size: calc((100vw - 2 * var(--gutter) - 72px) / 30); letter-spacing: 0.04em; white-space: nowrap; }
 }
