@@ -412,6 +412,9 @@ h3 { font-size: 1.2222rem; margin: 0 0 10px; line-height: 1.5; }
 }
 .hero-home .hero-content { padding-bottom: 72px; }
 .hero-home h1 { font-size: clamp(1.7778rem, 4.6vw, 3.1111rem); margin: 0; }
+/* Japanese lab name stays on one line: shrink to fit the width instead of wrapping */
+html[lang="ja"] .hero-home .hero-text { max-width: none; }
+html[lang="ja"] .hero-home h1 { white-space: nowrap; font-size: min(clamp(1.7778rem, 4.6vw, 3.1111rem), calc((100vw - 2 * var(--gutter) - 48px) / 11.5)); }
 
 .hrow { padding: 96px 0 !important; border-top: 0 !important; }
 .hrow .kicker { margin-bottom: 18px; }
