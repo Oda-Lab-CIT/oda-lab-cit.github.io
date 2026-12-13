@@ -1,29 +1,35 @@
-// HOME: keyword photos fade in and drift at different speeds while scrolling (parallax)
+// HOME About band: photos open with a wipe + zoom as they enter, then glide (eased parallax) at their own speeds
 (function () {
   var items = [].slice.call(document.querySelectorAll(".mission .mp"));
   if (!items.length) return;
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if ("IntersectionObserver" in window) {
+  if ("IntersectionObserver" in window && !reduce) {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
-    }, { rootMargin: "0px 0px -12% 0px" });
+    }, { rootMargin: "0px 0px -8% 0px" });
     items.forEach(function (el) { io.observe(el); });
   } else items.forEach(function (el) { el.classList.add("in"); });
   if (reduce) return;
-  var sec = document.querySelector(".mission"), ticking = false, narrow = window.matchMedia("(max-width: 900px)");
-  function update() {
-    ticking = false;
+  var sec = document.querySelector(".mission"), narrow = window.matchMedia("(max-width: 900px)");
+  var cur = items.map(function () { return 0; }), running = false;
+  function target() {
     var r = sec.getBoundingClientRect(), vh = window.innerHeight;
-    if (r.bottom < 0 || r.top > vh) return;
-    var p = (vh - r.top) - (r.height + vh) / 2; // 0 when the section is centred
-    if (narrow.matches) p = 0; // phones/tablets: stacked grid, no drift
-    items.forEach(function (el) {
-      el.style.setProperty("--py", (-p * parseFloat(el.dataset.speed || 0.2)).toFixed(1) + "px");
-    });
+    return narrow.matches ? 0 : (vh - r.top) - (r.height + vh) / 2; // 0 when the section is centred
   }
-  window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-  window.addEventListener("resize", update);
-  update();
+  function frame() {
+    var p = target(), moving = false;
+    items.forEach(function (el, i) {
+      var goal = -p * parseFloat(el.dataset.speed || 0.2);
+      cur[i] += (goal - cur[i]) * 0.09;               // ease toward the goal: smooth, slightly delayed glide
+      if (Math.abs(goal - cur[i]) > 0.3) moving = true;
+      el.style.setProperty("--py", cur[i].toFixed(1) + "px");
+    });
+    if (moving) requestAnimationFrame(frame); else running = false;
+  }
+  function kick() { if (!running) { running = true; requestAnimationFrame(frame); } }
+  window.addEventListener("scroll", kick, { passive: true });
+  window.addEventListener("resize", kick);
+  var p0 = target(); items.forEach(function (el, i) { cur[i] = -p0 * parseFloat(el.dataset.speed || 0.2); el.style.setProperty("--py", cur[i].toFixed(1) + "px"); });
 })();
 
 // HOME: scroll reveal after brain.bio.keio.ac.jp — big phrases slide in chunk by chunk,
