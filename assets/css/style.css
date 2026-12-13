@@ -415,9 +415,9 @@ h3 { font-size: 22px; margin: 0 0 10px; line-height: 1.5; }
 .hrow-main { display: flex; align-items: center; justify-content: space-between; gap: 32px; }
 .big {
   margin: 0; font-size: clamp(30px, 4.2vw, 76px); font-weight: 700; line-height: 1.35; letter-spacing: 0.02em;
-  color: rgba(184, 175, 199, 0.5);
+  color: var(--text);
 }
-.big b { color: var(--text); font-weight: 700; }
+.big b { color: #c4b5fd; font-weight: 700; } /* keywords in light purple; no dimmed text */
 .hrow-text { max-width: 46em; margin: 32px 0 0; color: var(--muted); }
 
 .pill {
