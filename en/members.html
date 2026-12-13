@@ -21,21 +21,23 @@
 <link rel="icon" href="../assets/img/favicon.svg?v=3" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
 <meta name="theme-color" content="#050507">
-<link rel="stylesheet" href="../assets/css/style.css?v=16">
+<link rel="stylesheet" href="../assets/css/style.css?v=19">
 </head>
 <body>
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="index.html"><img src="../assets/img/logo.svg" alt="" width="64" height="49"><span><small>Chiba Inst. of Tech. · Low-Temp. Plasma Science Lab.</small>Oda Lab</span></a>
-    <nav class="gnav" aria-label="Menu">
+    <nav class="gnav" id="gnav" aria-label="Menu">
       <a href="about.html">About</a><a href="research.html">Research</a><a href="members.html" aria-current="page">Members</a><a href="publications.html">Publications</a><a href="news.html">News</a><a href="access.html">Access</a>
     </nav>
     <span class="langs"><a href="../members.html" hreflang="ja" lang="ja">Ja</a><span class="on" lang="en">En</span></span>
+    <button class="menu-btn" type="button" aria-controls="gnav" aria-expanded="false" aria-label="Menu"><span></span></button>
+    <div class="nav-backdrop" hidden></div>
   </div>
 </header>
 <main>
 <div class="page-head"><div class="wrap"><p class="crumb"><a href="index.html">Top</a><span>/</span>Members</p><h1>Members</h1><p class="sub">Faculty and students</p></div></div>
-<section class="split"><div class="wrap"><div class="sec-label"><h2>Faculty</h2></div><div class="sec-body">
+<section class="split vlabel"><div class="wrap"><div class="sec-label"><h2>Faculty</h2></div><div class="sec-body">
   <article class="profile">
     <img class="profile-photo" src="../assets/img/members/oda.jpg" alt="Professor Akinori Oda" width="604" height="720" loading="lazy">
     <div class="profile-body">
@@ -58,19 +60,15 @@
     </div>
   </article>
 </div></div></section>
-<section class="split"><div class="wrap"><div class="sec-label"><h2>Students</h2></div><div class="sec-body">
-  <h3 class="grade">Doctoral course, 2nd year (D2)<small>1</small></h3>
-  <div class="members"><div class="member"><div class="name">Ishihara Takuya</div><div class="role">石原 卓也</div></div></div>
-  <h3 class="grade">Research student<small>1</small></h3>
-  <div class="members"><div class="member"><div class="name">Abe Motoki</div><div class="role">阿部 元暉</div></div></div>
-  <h3 class="grade">Master's course, 2nd year (M2)<small>3</small></h3>
-  <div class="members"><div class="member"><div class="name">Sato Mizuki</div><div class="role">佐藤 瑞起</div></div><div class="member"><div class="name">Uematsu Yu</div><div class="role">植松 優</div></div><div class="member"><div class="name">Kasai Naoya</div><div class="role">笠井 直弥</div></div></div>
-  <h3 class="grade">Master's course, 1st year (M1)<small>1</small></h3>
-  <div class="members"><div class="member"><div class="name">Wakasone Hironori</div><div class="role">若曽根 啓智</div></div></div>
-  <h3 class="grade">Undergraduate, 4th year (B4)<small>7</small></h3>
-  <div class="members"><div class="member"><div class="name">Fukuzawa Akira</div><div class="role">福沢 輝</div></div><div class="member"><div class="name">Negishi Osuke</div><div class="role">根岸 桜介</div></div><div class="member"><div class="name">Akiyoshi Kengo</div><div class="role">秋吉 健吾</div></div><div class="member"><div class="name">Itasu Ryo</div><div class="role">板津 稜</div></div><div class="member"><div class="name">Tajima Shuei</div><div class="role">田島 秀英</div></div><div class="member"><div class="name">Tezuka Yuta</div><div class="role">手塚 悠太</div></div><div class="member"><div class="name">Ito Soma</div><div class="role">伊藤 蒼馬</div></div></div>
-  <h3 class="grade">Undergraduate, 3rd year (B3)<small>12</small></h3>
-  <div class="members"><div class="member"><div class="name">Imai Yuito</div><div class="role">今井 惟斗</div></div><div class="member"><div class="name">Kanamaru Takuma</div><div class="role">金丸 琢磨</div></div><div class="member"><div class="name">Miyahara Kanichiro</div><div class="role">宮原 勘一郎</div></div><div class="member"><div class="name">Sato Ryoei</div><div class="role">佐藤 亮瑛</div></div><div class="member"><div class="name">Mito Haruyoshi</div><div class="role">三戸 春慶</div></div><div class="member"><div class="name">Kaizuka Junpei</div><div class="role">貝塚 絢平</div></div><div class="member"><div class="name">Horie Rikuto</div><div class="role">堀江 陸斗</div></div><div class="member"><div class="name">Ohira Koki</div><div class="role">大平 航希</div></div><div class="member"><div class="name">Honda Akira</div><div class="role">本田 彬</div></div><div class="member"><div class="name">Nakata Yuki</div><div class="role">中田 優希</div></div><div class="member"><div class="name">Ma Yingji</div><div class="role">馬 英済</div></div><div class="member"><div class="name">Ueda Kotaro</div><div class="role">上田 晃太郎</div></div></div>
+<section class="split vlabel"><div class="wrap"><div class="sec-label"><h2>Student</h2></div><div class="sec-body">
+  <h3 class="group">Doctoral<small>1</small></h3>
+  <div class="members"><div class="member"><div class="name">Ishihara Takuya</div><div class="role">D2, Doctoral course, 2nd year</div><div class="alt" lang="ja">石原 卓也</div></div></div>
+  <h3 class="group">Research Student<small>1</small></h3>
+  <div class="members"><div class="member"><div class="name">Abe Motoki</div><div class="role">Research student</div><div class="alt" lang="ja">阿部 元暉</div></div></div>
+  <h3 class="group">Master<small>4</small></h3>
+  <div class="members"><div class="member"><div class="name">Sato Mizuki</div><div class="role">M2, Master's course, 2nd year</div><div class="alt" lang="ja">佐藤 瑞起</div></div><div class="member"><div class="name">Uematsu Yu</div><div class="role">M2, Master's course, 2nd year</div><div class="alt" lang="ja">植松 優</div></div><div class="member"><div class="name">Kasai Naoya</div><div class="role">M2, Master's course, 2nd year</div><div class="alt" lang="ja">笠井 直弥</div></div><div class="member"><div class="name">Wakasone Hironori</div><div class="role">M1, Master's course, 1st year</div><div class="alt" lang="ja">若曽根 啓智</div></div></div>
+  <h3 class="group">Undergraduate<small>19</small></h3>
+  <div class="members"><div class="member"><div class="name">Fukuzawa Akira</div><div class="role">B4, Undergraduate, 4th year</div><div class="alt" lang="ja">福沢 輝</div></div><div class="member"><div class="name">Negishi Osuke</div><div class="role">B4, Undergraduate, 4th year</div><div class="alt" lang="ja">根岸 桜介</div></div><div class="member"><div class="name">Akiyoshi Kengo</div><div class="role">B4, Undergraduate, 4th year</div><div class="alt" lang="ja">秋吉 健吾</div></div><div class="member"><div class="name">Itasu Ryo</div><div class="role">B4, Undergraduate, 4th year</div><div class="alt" lang="ja">板津 稜</div></div><div class="member"><div class="name">Tajima Shuei</div><div class="role">B4, Undergraduate, 4th year</div><div class="alt" lang="ja">田島 秀英</div></div><div class="member"><div class="name">Tezuka Yuta</div><div class="role">B4, Undergraduate, 4th year</div><div class="alt" lang="ja">手塚 悠太</div></div><div class="member"><div class="name">Ito Soma</div><div class="role">B4, Undergraduate, 4th year</div><div class="alt" lang="ja">伊藤 蒼馬</div></div><div class="member"><div class="name">Imai Yuito</div><div class="role">B3, Undergraduate, 3rd year</div><div class="alt" lang="ja">今井 惟斗</div></div><div class="member"><div class="name">Kanamaru Takuma</div><div class="role">B3, Undergraduate, 3rd year</div><div class="alt" lang="ja">金丸 琢磨</div></div><div class="member"><div class="name">Miyahara Kanichiro</div><div class="role">B3, Undergraduate, 3rd year</div><div class="alt" lang="ja">宮原 勘一郎</div></div><div class="member"><div class="name">Sato Ryoei</div><div class="role">B3, Undergraduate, 3rd year</div><div class="alt" lang="ja">佐藤 亮瑛</div></div><div class="member"><div class="name">Mito Haruyoshi</div><div class="role">B3, Undergraduate, 3rd year</div><div class="alt" lang="ja">三戸 春慶</div></div><div class="member"><div class="name">Kaizuka Junpei</div><div class="role">B3, Undergraduate, 3rd year</div><div class="alt" lang="ja">貝塚 絢平</div></div><div class="member"><div class="name">Horie Rikuto</div><div class="role">B3, Undergraduate, 3rd year</div><div class="alt" lang="ja">堀江 陸斗</div></div><div class="member"><div class="name">Ohira Koki</div><div class="role">B3, Undergraduate, 3rd year</div><div class="alt" lang="ja">大平 航希</div></div><div class="member"><div class="name">Honda Akira</div><div class="role">B3, Undergraduate, 3rd year</div><div class="alt" lang="ja">本田 彬</div></div><div class="member"><div class="name">Nakata Yuki</div><div class="role">B3, Undergraduate, 3rd year</div><div class="alt" lang="ja">中田 優希</div></div><div class="member"><div class="name">Ma Yingji</div><div class="role">B3, Undergraduate, 3rd year</div><div class="alt" lang="ja">馬 英済</div></div><div class="member"><div class="name">Ueda Kotaro</div><div class="role">B3, Undergraduate, 3rd year</div><div class="alt" lang="ja">上田 晃太郎</div></div></div>
 </div></div></section>
 <nav class="next-page" aria-label="Next page"><div class="wrap"><a href="publications.html"><small>Next</small><span>Publications</span></a></div></nav>
 </main>
@@ -80,5 +78,6 @@
     <span><a href="https://oda-lab-cit.github.io/Weekly/">Weekly reports</a> · <a href="https://github.com/Oda-Lab-CIT">GitHub</a></span>
   </div>
 </footer>
+<script src="../assets/js/menu.js?v=19" defer></script>
 </body>
 </html>
