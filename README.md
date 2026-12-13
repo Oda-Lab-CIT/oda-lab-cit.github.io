@@ -8,18 +8,21 @@
 | ファイル | 内容 |
 | --- | --- |
 | `index.html` / `en/index.html` | ホーム（研究テーマ・最新ニュース） |
+| `about.html` / `en/about.html` | About（研究室について・概要） |
 | `research.html` / `en/research.html` | 研究紹介 |
 | `members.html` / `en/members.html` | メンバー |
-| `publications.html` / `en/publications.html` | 業績・ニュース |
+| `publications.html` / `en/publications.html` | 研究業績 |
+| `news.html` / `en/news.html` | ニュース |
 | `assets/css/style.css` | デザイン（色は週報サイトと共通） |
 
 日本語ページと英語ページは同じファイル名で対応しています．片方を更新したら，もう片方も更新してください．
 
 ## よくある更新
 
-- **ニュースを追加**：`index.html` と `publications.html` の `<ul class="news">` の先頭に `<li><time>2027.04</time><span>本文</span></li>` を追加（英語版も）．
-- **業績を追加**：`publications.html` の該当年度の `<ol class="pubs">` に `<li>` を追加．新しい年度は `<h3 class="year">` ごと追加．
+- **ニュースを追加**：`index.html` と `news.html` の `<ul class="news">` の先頭に `<li><time>2027.04</time><span>本文</span></li>` を追加（英語版も）．
+- **業績を追加**：`publications.html` の該当年度の `<ol class="pubs">` に `<li>` を追加．新しい年度は `<details class="pub-year">` ごと先頭に追加（最新年度に `open` を付ける）．
 - **メニュー（ヘッダー右側）の項目を変更**：全ページの `<nav class="gnav">` 内の `<a>` を同じように編集．
+- **ページの構成**：各下層ページは「パンくず＋大きな英語タイトル（`.page-head`）」→「左に見出し・右に本文の2列セクション（`section.split`）」→「次のページへのリンク（`.next-page`）」の順．Next は About → Research → Members → Publications → News → About と循環．
 - **CSS/JS を変えたら**：全ページの `style.css?v=11` / `menu.js?v=11` の数字を1つ上げる（ブラウザのキャッシュ対策）．
 - **メンバーを更新**：`members.html` の `<div class="member">` を追加・削除．卒業生へ移す場合は掲載可否を本人に確認．
 
